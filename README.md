@@ -31,24 +31,7 @@ Mã nguồn trong `solutions/` khớp nguyên byte mã đã kiểm thử độc 
 | Bài | SHA-256 |
 |---|---|
 |TASK|`ae5b6a98917f4c7d630c1d2085ba24382038921cc0fe05077f736e632c4097c2`|
-|STRING tối ưu|`0ed0f5a97c09d0863bedfccd48137f28a3356dbc8ca8bd72598b4c450af0189e`|
-|LKCANDY tối ưu|`c72a5935fe836f340678d3722e235298acfc1efb00f568d56b8878d1b2981283`|
-|STRING tham khảo|`b331a2ce829a59e09cac3f01f45c1d3753c1fe4d712077267254e7effc81a5d5`|
-|LKCANDY tham khảo|`7720caa590261217b41a4bce1c40fa3bb52d96bd382d73f9295fa9f36e56f633`|
+|STRING|`f4a3efa611381a9b8e24d1af2a47dba9c35dc3ed0d74d771ea740255ee81cff4`|
+|LKCANDY|`7720caa590261217b41a4bce1c40fa3bb52d96bd382d73f9295fa9f36e56f633`|
 
 Website là tài liệu học thuật tự diễn giải, dành cho ôn tập sau buổi thi. Ảnh gốc không phải lời giải chính thức.
-
-## Bản tối ưu cập nhật
-
-Mặc định `solutions/STRING.cpp` dùng khóa chính xác, dense table/radix; `solutions/LKCANDY.cpp` dùng tag/radix/heapify và fread. Hai bản cũ giữ nguyên byte trong `solutions/reference/`, nhằm học và đối chiếu. TASK và bốn ảnh đề nguyên bản không thay đổi.
-
-| Bài | Dữ liệu cloud, median 3 lượt | Cũ → mới |
-|---|---|---|
-| STRING | Đoạn rộng | 1,3732 → 1,0637 s |
-| STRING | Nhánh ngẫu nhiên | 1,5577 → 1,4781 s |
-| STRING | Sửa điểm + truy vấn | 0,9841 → 0,9649 s |
-| STRING | Chuỗi trùng | 0,0898 → 0,0907 s |
-| LKCANDY | Mixed, T=5 × N=200.000 | 0,8009 → 0,3421 s |
-| LKCANDY | Dense, T=5 × N=200.000 | 1,298 → 0,8321 s |
-
-STRING giảm RSS 12,7–23,3% tại trường hợp lớn; kiểm chứng độc lập 1.333 bộ/900.625 truy vấn PASS. LKCANDY kiểm chứng độc lập 12.916 ca PASS. Cùng kết quả với bản tham khảo. Số đo phụ thuộc phần cứng, không xác nhận đạt 1 giây hay AC chính thức. Xem chi tiết chứng minh và kiểm thử trên Pages.

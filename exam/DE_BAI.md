@@ -5,7 +5,8 @@
 - Thời gian thi: **180 phút**.
 - Mỗi bài: giới hạn thời gian **1 giây**, bộ nhớ **1536 MB**.
 - Ba bài: TASK 7 điểm, STRING 7 điểm, LKCANDY 6 điểm.
-- Mã nguồn dùng C++17, không dùng chỉ dẫn compiler tối ưu hóa đặc biệt như pragma optimize/target, Ofast/O3 hoặc AVX.
+- Ngôn ngữ: PAS, CPP hoặc PY. Máy chấm tham khảo: Intel Core i9-13900K 3.20 GHz.
+- Cấm dùng định hướng biên dịch chứa các từ khóa: `pragma`, `optimize`, `target`, `O3`, `Ofast`, `unroll-loops`, `avx`, `avx2`, `fma`, `omit-frame-pointer`.
 
 Ảnh đề: [trang 1](page-1.png) · [trang 2](page-2.png) · [trang 3](page-3.png) · [trang 4](page-4.png).
 
@@ -50,7 +51,7 @@ Ban đầu có chuỗi S_0 độ dài N, chỉ gồm chữ cái tiếng Anh thư
 
 **Kết quả:** STRING.OUT, mỗi thao tác loại 2 in ID trên một dòng.
 
-**Ràng buộc:** N,Q≤400000; 0≤p≤t; 1≤l≤r≤N; 1≤k≤t+1. Có ít nhất một thao tác loại 2.
+**Ràng buộc:** 1≤N,Q≤400000; 0≤p≤t; 1≤l≤r≤N; 1≤k≤t+1. Có ít nhất một thao tác loại 2.
 
 | Tỷ lệ | Điều kiện bổ sung |
 |---|---|
@@ -108,7 +109,7 @@ Hãy tìm lượng kẹo ít nhất cần thêm để bảo đảm yêu cầu, h
 
 **Kết quả:** LKCANDY.OUT, mỗi test in một số nguyên nhỏ nhất hoặc −1.
 
-**Ràng buộc:** T≤5, 1≤K≤N≤2×10^5, 1≤S≤2×10^9; 1≤x_i≤a_i≤10^9, 1≤y_i≤b_i≤10^9.
+**Ràng buộc:** 1≤T≤5, 1≤K≤N≤2×10^5, 1≤S≤2×10^9; 1≤x_i≤a_i≤10^9, 1≤y_i≤b_i≤10^9.
 
 | Tỷ lệ | Điều kiện bổ sung |
 |---|---|

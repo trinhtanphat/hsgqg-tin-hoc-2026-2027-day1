@@ -42,63 +42,44 @@ struct PersistentStrings {
     // Return exact lexical rank for every top-level node.
     vector<int> rootRanks() {
         vector<int> prev(26);
-        iota(prev.begin(),prev.end(),0);
+        iota(prev.begin(), prev.end(), 0);
         int kinds = 26;
+        struct Key { int left, right, id; };
+        size_t maxM = 26;
+        for (int h = 1; h <= H; ++h) maxM = max(maxM, level[h].size());
+        vector<Key> tmp, ord;
+        vector<int> countL, countR, rank;
+        tmp.reserve(maxM);
+        ord.reserve(maxM);
+        countL.reserve(maxM + 1);
+        countR.reserve(maxM + 1);
+        rank.reserve(maxM);
         for (int h = 1; h <= H; ++h) {
             const auto &v = level[h];
             int m = (int)v.size();
-            vector<int> rank(m);
-            int k=-1;
-            // Dense lexicographic pair table only when its size is O(m).
-            long long pairSlots = 1LL*kinds*kinds;
-            if (pairSlots <= 2LL*m) {
-                vector<int> byPair((size_t)pairSlots, -1);
-                for (const Node &x : v)
-                    byPair[prev[x.left]*kinds + prev[x.right]]=0;
-                for (int &r : byPair)
-                    if (r==0) r=++k;
-                for (int id=0; id<m; ++id)
-                    rank[id]=byPair[prev[v[id].left]*kinds + prev[v[id].right]];
-            } else {
-                // With N,Q <= 400000, IDs < 2^21 at each height;
-                // exact packed pair index < 2^42. No hashing is involved.
-                constexpr int ID_BITS=21, DIGIT=11, RADIX=1<<DIGIT;
-                constexpr uint64_t ID_MASK=(1ULL<<ID_BITS)-1;
-                constexpr uint64_t DIGIT_MASK=RADIX-1;
-                int passes=0;
-                for (uint64_t x=(uint64_t)kinds*kinds-1; x; x>>=DIGIT)
-                    ++passes;
-                vector<int> counts(passes*RADIX,0);
-                unique_ptr<uint64_t[]> items(new uint64_t[m]), tmp(new uint64_t[m]);
-                for (int id=0; id<m; ++id) {
-                    uint64_t pair=(uint64_t)prev[v[id].left]*kinds + prev[v[id].right];
-                    items[id]=(pair<<ID_BITS)|(uint64_t)id;
-                    for (int p=0; p<passes; ++p)
-                        ++counts[p*RADIX + ((pair>>(p*DIGIT))&DIGIT_MASK)];
-                }
-                // Stable LSD radix sort on the pair code only.
-                for (int p=0; p<passes; ++p) {
-                    int *cnt=counts.data()+p*RADIX, pos=0;
-                    for (int j=0; j<RADIX; ++j) {
-                        int z=cnt[j];
-                        cnt[j]=pos;
-                        pos+=z;
-                    }
-                    int shift=ID_BITS+p*DIGIT;
-                    for (int id=0; id<m; ++id) {
-                        uint64_t x=items[id];
-                        tmp[cnt[(x>>shift)&DIGIT_MASK]++]=x;
-                    }
-                    items.swap(tmp);
-                }
-                uint64_t last=UINT64_MAX;
-                for (int id=0; id<m; ++id) {
-                    uint64_t x=items[id], pair=x>>ID_BITS;
-                    if(pair!=last) ++k, last=pair;
-                    rank[x&ID_MASK]=k;
-                }
+            tmp.resize(m);
+            ord.resize(m);
+            rank.resize(m);
+            countL.assign(kinds + 1, 0);
+            countR.assign(kinds + 1, 0);
+            for (int id = 0; id < m; ++id) {
+                int x = prev[v[id].left], y = prev[v[id].right];
+                ord[id] = {x, y, id};
+                ++countL[x + 1]; ++countR[y + 1];
             }
-            kinds=k+1;
+            for (int i = 1; i <= kinds; ++i) {
+                countL[i] += countL[i - 1]; countR[i] += countR[i - 1];
+            }
+            // Stable counting sort by right rank, then by left rank.
+            for (int i = 0; i < m; ++i) tmp[countR[ord[i].right]++] = ord[i];
+            for (int i = 0; i < m; ++i) ord[countL[tmp[i].left]++] = tmp[i];
+            int a = -1, b = -1, k = -1;
+            for (int i = 0; i < m; ++i) {
+                const Key &x = ord[i];
+                if (x.left != a || x.right != b) ++k, a = x.left, b = x.right;
+                rank[x.id] = k;
+            }
+            kinds = k + 1;
             prev.swap(rank);
             // Structures have finished serving all updates. Only ranks are needed.
             vector<Node>().swap(level[h]);
@@ -108,7 +89,7 @@ struct PersistentStrings {
 };
 struct Fenwick {
     int n; vector<int> bit;
-    Fenwick(int n):n(n),bit(n+1,0){}
+    explicit Fenwick(int sz) : n(sz), bit(sz + 1, 0) {}
     void add(int i){ for (;i<=n;i+=i&-i) ++bit[i]; }
     int kth(int k) const {
         int pos=0, step=1;

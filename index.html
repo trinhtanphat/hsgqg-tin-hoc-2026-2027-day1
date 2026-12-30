@@ -3,67 +3,336 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Lời giải tham khảo độc lập HSGQG Tin học 2026–2027 ngày 1, giải thích thuật toán, chứng minh, ví dụ và mã C++17.">
-<meta name="color-scheme" content="light">
+<meta name="description" content="Lời giải tham khảo độc lập HSGQG Tin học 2026–2027 ngày 1 với mô phỏng thuật toán tương tác, chứng minh, phân nhóm subtask và mã C++17 đã kiểm thử.">
+<meta property="og:title" content="HSGQG Tin học 2026–2027 · Ngày 1 | Góc thuật toán">
+<meta property="og:description" content="Phân tích chi tiết ba bài toán TASK, STRING, LKCANDY từ quan sát đầu tiên đến chứng minh, mô phỏng trực tiếp và mã C++17.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102135'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='28' font-weight='700' fill='%23f3c16c'%3E%7B%7D%3C/text%3E%3C/svg%3E">
 <title>HSGQG Tin học 2026–2027 · Ngày 1 | Góc thuật toán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua điều hướng</a>
-<header class="topbar">
-  <a class="brand" href="#overview"><span class="brandmark" aria-hidden="true">{ }</span><span>Góc thuật toán<br><small>HSGQG Tin học 2026–2027</small></span></a>
-  <nav class="topnav" aria-label="Bài giải">
-    <a href="#paper">ĐỀ THI</a><a href="#task" data-nav="task">TASK</a><a href="#string" data-nav="string">STRING</a><a href="#lkcandy" data-nav="lkcandy">LKCANDY</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#overview">Góc thuật toán</a>
+  <nav class="topnav" aria-label="Điều hướng chính">
+    <a href="#paper">Đề thi</a>
+    <a href="#task" data-nav="task">TASK</a>
+    <a href="#string" data-nav="string">STRING</a>
+    <a href="#lkcandy" data-nav="lkcandy">LKCANDY</a>
   </nav>
+  <a class="top-cta" href="exam/DE_BAI.md" download>Tải đề bài</a>
+  <div class="read-progress" aria-hidden="true"><span id="readProgressBar"></span></div>
 </header>
+
 <main id="main">
   <section class="hero" id="overview">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> NGÀY THI 1 · 30.12.2026 · 180 PHÚT</p>
-        <h1>Hiểu bản chất.<br><span>Giải từng bước.</span></h1>
-        <p class="lead">Ba bài toán tin học, từ quan sát đầu tiên đến chứng minh tính đúng đắn và mã C++17. Mỗi lời giải có ví dụ minh họa, phân tích độ phức tạp, lỗi dễ gặp và cách tự kiểm tra.</p>
-        <div class="hero-actions"><a class="primary" href="#task">Bắt đầu với TASK <span aria-hidden="true">↓</span></a><a class="plain" href="#paper">Xem đề gốc 4 trang</a></div>
+        <p class="eyebrow">Kỳ thi chọn HSGQG Tin học 2026–2027 · Ngày 1 · 30/12/2026 · 180 phút</p>
+        <h1>Hiểu bản chất.<br><span>Kiểm chứng từng bước.</span></h1>
+        <p class="lead">Lời giải tham khảo độc lập cho ba bài toán TASK, STRING và LKCANDY. Mỗi bài đi từ đề gốc, phân nhóm subtask, mô phỏng tương tác chạy trực tiếp trên trình duyệt, chứng minh chặt chẽ đến mã nguồn C++17 đã đối chiếu kiểm thử.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#task">Bắt đầu với TASK</a>
+          <a class="secondary-link" href="#paper">Xem 4 trang đề gốc</a>
+          <button type="button" class="theme-btn" id="themeToggleHero" aria-label="Chuyển giao diện sáng hoặc tối">Giao diện tối</button>
+        </div>
       </div>
-      <div class="hero-board" aria-label="Ba bài giải">
-        <div class="board-top"><span>DAY 01</span><span>03 PROBLEMS</span></div>
-        <a class="board-row amber" href="#task"><span class="number">01</span><span><b>TASK</b><small>Quy hoạch động · Deque</small></span><span class="arr" aria-hidden="true">↗</span></a>
-        <a class="board-row violet" href="#string"><span class="number">02</span><span><b>STRING</b><small>Phân tích chuỗi</small></span><span class="arr" aria-hidden="true">↗</span></a>
-        <a class="board-row teal" href="#lkcandy"><span class="number">03</span><span><b>LKCANDY</b><small>Tối ưu thuật toán</small></span><span class="arr" aria-hidden="true">↗</span></a>
-        <div class="board-foot">Lời giải độc lập · Không phải đáp án chính thức</div>
+
+      <aside class="hero-board" aria-label="Tổng quan ba bài thi">
+        <div class="board-head">
+          <span>Cấu trúc ngày thi 1</span>
+          <span>1 giây · 1536 MB</span>
+        </div>
+        <a class="board-row accent-amber" href="#task">
+          <span class="row-num">01</span>
+          <span class="row-main">
+            <strong>TASK · Công việc</strong>
+            <span>Tổng đuôi, quy hoạch động, hàng đợi đơn điệu</span>
+          </span>
+          <span class="row-pts">7 điểm</span>
+        </a>
+        <a class="board-row accent-violet" href="#string">
+          <span class="row-num">02</span>
+          <span class="row-main">
+            <strong>STRING · Thao tác xâu</strong>
+            <span>Cây phân đoạn bền vững, counting sort, Fenwick</span>
+          </span>
+          <span class="row-pts">7 điểm</span>
+        </a>
+        <a class="board-row accent-teal" href="#lkcandy">
+          <span class="row-num">03</span>
+          <span class="row-main">
+            <strong>LKCANDY · Kẹo may mắn</strong>
+            <span>Định lý König, quét hai ngưỡng, hai cặp heap</span>
+          </span>
+          <span class="row-pts">6 điểm</span>
+        </a>
+        <div class="board-foot">Lời giải độc lập phục vụ ôn tập · Không phải đáp án chính thức</div>
+      </aside>
+    </div>
+
+    <div class="kpi-strip" aria-label="Tóm tắt định lượng">
+      <div class="kpi-item">
+        <span class="kpi-label">Thời lượng &amp; cấu trúc</span>
+        <strong class="kpi-val">180 phút · 3 bài</strong>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-label">Tổng điểm ngày 1</span>
+        <strong class="kpi-val">20 điểm (7 / 7 / 6)</strong>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-label">Mô phỏng chạy trực tiếp</span>
+        <strong class="kpi-val">3 sandbox tương tác</strong>
+      </div>
+      <div class="kpi-item">
+        <span class="kpi-label">Kiểm tra tự động C++17</span>
+        <strong class="kpi-val">ASan · UBSan · Oracle</strong>
       </div>
     </div>
   </section>
+
   <section class="paper" id="paper">
-    <div class="paper-heading"><div><p class="eyebrow">NGUỒN ĐỀ THI</p><h2>Đề thi gốc · 4 trang</h2><p>Ảnh đề nguyên bản do người dùng cung cấp. Bấm ảnh để mở đầy đủ, hoặc tải về. Mỗi bài 1 giây, bộ nhớ 1536 MB.</p></div><a class="paper-download" href="exam/DE_BAI.md" download>⇩ Tải văn bản diễn giải đầy đủ</a></div>
-    <div class="paper-grid">
-      <figure><a href="exam/page-1.png" target="_blank" rel="noopener"><img src="exam/page-1.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi trang 1"></a><figcaption>Trang 1 <a href="exam/page-1.png" download>Tải ảnh ↓</a></figcaption></figure>
-      <figure><a href="exam/page-2.png" target="_blank" rel="noopener"><img src="exam/page-2.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi trang 2"></a><figcaption>Trang 2 <a href="exam/page-2.png" download>Tải ảnh ↓</a></figcaption></figure>
-      <figure><a href="exam/page-3.png" target="_blank" rel="noopener"><img src="exam/page-3.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi trang 3"></a><figcaption>Trang 3 <a href="exam/page-3.png" download>Tải ảnh ↓</a></figcaption></figure>
-      <figure><a href="exam/page-4.png" target="_blank" rel="noopener"><img src="exam/page-4.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi trang 4"></a><figcaption>Trang 4 <a href="exam/page-4.png" download>Tải ảnh ↓</a></figcaption></figure>
+    <div class="paper-heading">
+      <div>
+        <p class="eyebrow">Nguồn đề thi</p>
+        <h2>Đề thi gốc · 4 trang</h2>
+        <p>Bản ảnh nguyên gốc do người dùng cung cấp. Bấm vào từng trang để phóng to, chuyển trang bằng phím mũi tên hoặc tải bản văn bản đã đối chiếu lại toàn bộ ràng buộc và quy định chấm.</p>
+      </div>
+      <div class="paper-actions">
+        <button type="button" class="outline-btn" id="openLightboxFirst">Mở trình xem đề</button>
+        <a class="outline-btn" href="exam/DE_BAI.md" download>Tải DE_BAI.md</a>
+      </div>
     </div>
-    <p class="paper-caption">Tài liệu giải thích bên dưới do tác giả tự biên soạn độc lập; ảnh đề là nguồn gốc, không phải ảnh lời giải chính thức.</p>
+
+    <div class="paper-grid">
+      <figure>
+        <button type="button" class="paper-thumb" data-page-index="0" aria-label="Phóng to đề thi trang 1">
+          <img src="exam/page-1.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi HSGQG trang 1: tổng quan và bài TASK">
+        </button>
+        <figcaption>
+          <span>Trang 1 · Tổng quan &amp; TASK</span>
+          <a href="exam/page-1.png" download>Tải ảnh</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="paper-thumb" data-page-index="1" aria-label="Phóng to đề thi trang 2">
+          <img src="exam/page-2.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi HSGQG trang 2: subtask TASK và bài STRING">
+        </button>
+        <figcaption>
+          <span>Trang 2 · TASK &amp; STRING</span>
+          <a href="exam/page-2.png" download>Tải ảnh</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="paper-thumb" data-page-index="2" aria-label="Phóng to đề thi trang 3">
+          <img src="exam/page-3.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi HSGQG trang 3: ví dụ STRING và bài LKCANDY">
+        </button>
+        <figcaption>
+          <span>Trang 3 · STRING &amp; LKCANDY</span>
+          <a href="exam/page-3.png" download>Tải ảnh</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="paper-thumb" data-page-index="3" aria-label="Phóng to đề thi trang 4">
+          <img src="exam/page-4.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi HSGQG trang 4: subtask và ví dụ LKCANDY">
+        </button>
+        <figcaption>
+          <span>Trang 4 · LKCANDY</span>
+          <a href="exam/page-4.png" download>Tải ảnh</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="exam-rules">
+      <span>Ngôn ngữ cho phép: PAS, CPP, PY</span>
+      <span aria-hidden="true">·</span>
+      <span>Máy chấm tham khảo: Intel Core i9-13900K 3.20 GHz</span>
+      <span aria-hidden="true">·</span>
+      <span>Cấm từ khóa định hướng biên dịch: pragma, optimize, target, O3, Ofast, unroll-loops, avx, avx2, fma, omit-frame-pointer</span>
+    </div>
   </section>
+
+  <section class="compare-strip" aria-labelledby="compare-heading">
+    <div class="section-head">
+      <p class="eyebrow">Bản đồ tư duy</p>
+      <h2 id="compare-heading">So sánh nhanh ba bài toán</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th scope="col">Bài</th>
+            <th scope="col">Bản chất biến đổi</th>
+            <th scope="col">Cấu trúc dữ liệu</th>
+            <th scope="col">Độ phức tạp tối ưu</th>
+            <th scope="col">Cạm bẫy dễ mất điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a class="table-link accent-amber" href="#task">01 · TASK</a></td>
+            <td>Chuyển hệ số ngày thành tổng đuôi độc lập ở mỗi điểm cắt</td>
+            <td>Hàng đợi đơn điệu (deque)</td>
+            <td class="mono">O(N) · ~12 MB</td>
+            <td>Dùng int 32-bit bị tràn; coi trạng thái không đạt là 0</td>
+          </tr>
+          <tr>
+            <td><a class="table-link accent-violet" href="#string">02 · STRING</a></td>
+            <td>Xếp hạng toàn bộ phiên bản offline rồi bật dần theo thời gian</td>
+            <td>Persistent segtree + Fenwick</td>
+            <td class="mono">O(N + Q log N + Q log Q)</td>
+            <td>So sánh ID nút thay vì rank; dùng hash có thể va chạm</td>
+          </tr>
+          <tr>
+            <td><a class="table-link accent-teal" href="#lkcandy">03 · LKCANDY</a></td>
+            <td>Định lý König quy mọi phép ghép về hai ngưỡng (t, S−t)</td>
+            <td>Quét sự kiện + 2 cặp heap</td>
+            <td class="mono">O(N log N) · O(N) bộ nhớ</td>
+            <td>Đảo thứ tự thêm tròn / bỏ vuông ở biên; dùng int cho chi phí</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <div class="layout">
-    <aside class="sidebar" aria-label="Mục lục">
-      <p class="side-kicker">BÀI GIẢI CHI TIẾT</p>
-      <a href="#paper"><span class="side-dot neutral"></span>Đề thi gốc</a>
-      <a href="#task" data-nav="task"><span class="side-dot amber"></span>01 · TASK</a>
-      <a href="#string" data-nav="string"><span class="side-dot violet"></span>02 · STRING</a>
-      <a href="#lkcandy" data-nav="lkcandy"><span class="side-dot teal"></span>03 · LKCANDY</a>
-      <a href="#method"><span class="side-dot neutral"></span>Cách kiểm tra</a>
-      <div class="sidebar-note">Học theo hướng<br><strong>Ý tưởng → Ví dụ → Chứng minh → Code</strong></div>
+    <aside class="sidebar" aria-label="Mục lục bài giải">
+      <p class="side-kicker">Tiến độ ôn tập</p>
+      <div class="progress-summary">
+        <div class="progress-line"><span id="studyProgressBar"></span></div>
+        <span id="studyProgressText" class="mono">0 / 3 bài đã xem xong</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Danh sách phần">
+        <a href="#paper"><span class="side-index">00</span>Đề thi gốc</a>
+        <div class="side-lesson-item">
+          <a href="#task" data-nav="task"><span class="side-index amber-text">01</span>TASK</a>
+          <label class="done-toggle" title="Đánh dấu đã hiểu bài TASK">
+            <input type="checkbox" data-done="task" aria-label="Đánh dấu đã học xong TASK">
+            <span>Xong</span>
+          </label>
+        </div>
+        <div class="side-lesson-item">
+          <a href="#string" data-nav="string"><span class="side-index violet-text">02</span>STRING</a>
+          <label class="done-toggle" title="Đánh dấu đã hiểu bài STRING">
+            <input type="checkbox" data-done="string" aria-label="Đánh dấu đã học xong STRING">
+            <span>Xong</span>
+          </label>
+        </div>
+        <div class="side-lesson-item">
+          <a href="#lkcandy" data-nav="lkcandy"><span class="side-index teal-text">03</span>LKCANDY</a>
+          <label class="done-toggle" title="Đánh dấu đã hiểu bài LKCANDY">
+            <input type="checkbox" data-done="lkcandy" aria-label="Đánh dấu đã học xong LKCANDY">
+            <span>Xong</span>
+          </label>
+        </div>
+        <a href="#method"><span class="side-index">04</span>Cách tự kiểm chứng</a>
+      </nav>
+
+      <div class="side-tools">
+        <button type="button" class="side-tool-btn" id="themeToggleSide">Chuyển giao diện tối</button>
+        <button type="button" class="side-tool-btn" id="toggleAllProofs">Mở tất cả chứng minh</button>
+        <div class="font-size-bar" role="group" aria-label="Điều chỉnh cỡ chữ đọc">
+          <span>Cỡ chữ</span>
+          <div class="font-size-btns">
+            <button type="button" data-font="sm" aria-label="Cỡ chữ nhỏ">A−</button>
+            <button type="button" data-font="md" aria-label="Cỡ chữ vừa">A</button>
+            <button type="button" data-font="lg" aria-label="Cỡ chữ lớn">A+</button>
+          </div>
+        </div>
+        <button type="button" class="side-tool-btn subtle-danger" id="resetProgressBtn">Đặt lại tiến độ</button>
+      </div>
+
+      <p class="sidebar-note">Lộ trình gợi ý: Đề &amp; subtask → Ý tưởng → Sandbox → Chứng minh → Code → Tự kiểm tra.</p>
     </aside>
-    <div class="lessons" id="lessons" aria-label="Ba lời giải"><noscript><p>Bật JavaScript để xem bảng minh họa tương tác. Mã nguồn từng bài có trong thư mục solutions.</p></noscript></div>
+
+    <div class="lessons" id="lessons" aria-label="Ba lời giải chi tiết">
+      <noscript><p>Bật JavaScript để sử dụng mô phỏng tương tác và câu hỏi tự kiểm tra. Toàn bộ mã nguồn C++17 vẫn tải trực tiếp trong thư mục solutions.</p></noscript>
+    </div>
   </div>
+
   <section class="method" id="method">
-    <p class="eyebrow">TỰ KIỂM CHỨNG</p>
-    <h2>Cách đọc lời giải này</h2>
-    <div class="method-grid"><div><b>1. Tự làm trước</b><p>Đọc tóm tắt, thử xây dựng lời giải chậm trước khi xem tối ưu.</p></div><div><b>2. Theo dõi ví dụ</b><p>Dùng nút từng bước để đối chiếu trạng thái và hiểu vì sao thuật toán chọn như vậy.</p></div><div><b>3. So sánh kiểm thử</b><p>Chạy mã C++17, kiểm tra mẫu nhỏ, biên và đối chiếu với vét cạn khi phù hợp.</p></div></div>
-    <p class="disclaimer">Đây là tài liệu giải thích độc lập sau buổi thi, không phải lời giải hoặc kết quả chấm chính thức. Các kết quả kiểm thử chỉ phản ánh những trường hợp đã kiểm tra; không tự nhận AC trên hệ thống chấm.</p>
+    <p class="eyebrow">Phương pháp ôn tập</p>
+    <h2>Cách tự kiểm chứng khi đọc lời giải</h2>
+    <div class="method-grid">
+      <div>
+        <strong>1. Chinh phục từng subtask trước</strong>
+        <p>Đọc bảng phân nhóm để chắc chắn phương án ăn điểm từng phần (tham lam, DP bậc hai hoặc mô phỏng chậm) trước khi tối ưu cấu trúc dữ liệu.</p>
+      </div>
+      <div>
+        <strong>2. Tự nhập test vào sandbox</strong>
+        <p>Thử chỉnh L, R, dãy trọng số âm ở TASK, tạo nhánh chuỗi trùng ở STRING, hoặc kéo ngưỡng t ở LKCANDY để nhìn rõ bất biến thuật toán.</p>
+      </div>
+      <div>
+        <strong>3. Đối chiếu với vét cạn &amp; biên</strong>
+        <p>Biên dịch mã C++17 với -Wall -Wextra -Wshadow, bật ASan/UBSan khi kiểm thử ngẫu nhiên và tự kiểm tra các biên cực đại của đề.</p>
+      </div>
+    </div>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <h3>Phân bổ 180 phút ngày thi 1 (gợi ý)</h3>
+        <ol class="timeline-list">
+          <li><span class="mono">00–20'</span><div><strong>Đọc cả 3 đề &amp; phân nhóm</strong><p>Xác định nhanh các subtask dễ (TASK Sub1–3, STRING Sub1–2, LKCANDY Sub1–2).</p></div></li>
+          <li><span class="mono">20–65'</span><div><strong>Hoàn thành dứt điểm TASK (7đ)</strong><p>Cài DP tổng đuôi + deque ~25 dòng, kiểm tra biên tràn long long và L = R.</p></div></li>
+          <li><span class="mono">65–125'</span><div><strong>Xử lý STRING (7đ)</strong><p>Ăn chắc Sub1–2 bằng lưu chuỗi trực tiếp rồi nâng lên cây bền vững + counting sort + Fenwick.</p></div></li>
+          <li><span class="mono">125–165'</span><div><strong>Xử lý LKCANDY (6đ)</strong><p>Viết oracle O(N² log N) trước để tự kiểm chứng, sau đó cài bản quét sự kiện + 2 cặp heap.</p></div></li>
+          <li><span class="mono">165–180'</span><div><strong>Rà soát trước khi nộp bài</strong><p>Kiểm tra đúng tên file I/O, xóa log debug và đối chiếu không dùng từ khóa cấm.</p></div></li>
+        </ol>
+      </div>
+      <div class="strategy-card">
+        <h3>Checklist trước khi nộp bài</h3>
+        <div class="checklist" id="submitChecklist">
+          <label><input type="checkbox" data-check="io"><span>Đúng tên file <code>TASK.INP/OUT</code>, <code>STRING.INP/OUT</code>, <code>LKCANDY.INP/OUT</code>.</span></label>
+          <label><input type="checkbox" data-check="pragma"><span>Không chứa từ khóa cấm: pragma, optimize, target, O3, Ofast, unroll-loops, avx, avx2, fma, omit-frame-pointer.</span></label>
+          <label><input type="checkbox" data-check="ll"><span>Đã dùng <code>long long</code> cho tổng lợi nhuận TASK và chi phí kẹo LKCANDY.</span></label>
+          <label><input type="checkbox" data-check="edge"><span>Đã test biên nhỏ nhất: N = 1, L = R = N, chuỗi trùng nhau, K = N và trường hợp trả về −1.</span></label>
+          <label><input type="checkbox" data-check="warn"><span>Biên dịch sạch với <code>-std=c++17 -O2 -Wall -Wextra -Wshadow</code> không lỗi, không debug output thừa.</span></label>
+        </div>
+      </div>
+    </div>
+
+    <p class="disclaimer">Tài liệu được tự biên soạn độc lập phục vụ ôn tập sau buổi thi ngày 30/12/2026, không phải lời giải hay kết quả chấm chính thức của ban tổ chức. Mọi thời gian đo được chỉ phản ánh máy thử cloud, không thay thế kết quả trên hệ thống chấm chính thức.</p>
   </section>
 </main>
-<footer><span>Góc thuật toán · HSGQG Tin học 2026–2027</span><a href="#overview">Về đầu trang ↑</a></footer>
-<script src="content.js"></script><script src="app.js"></script>
+
+<footer>
+  <span>Góc thuật toán · HSGQG Tin học 2026–2027</span>
+  <div class="footer-links">
+    <a href="#paper">Đề thi gốc</a>
+    <a href="#task">TASK</a>
+    <a href="#string">STRING</a>
+    <a href="#lkcandy">LKCANDY</a>
+    <a href="#overview">Về đầu trang</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Trình xem ảnh đề thi gốc">
+  <div class="lightbox-bar">
+    <span id="lightboxTitle">Trang 1 / 4</span>
+    <div class="lightbox-controls">
+      <button type="button" id="lbPrev" aria-label="Trang trước">Trang trước</button>
+      <button type="button" id="lbNext" aria-label="Trang sau">Trang sau</button>
+      <button type="button" id="lbZoom" aria-label="Phóng to hoặc thu nhỏ">Phóng to 175%</button>
+      <a id="lbDownload" href="exam/page-1.png" download>Tải ảnh</a>
+      <button type="button" id="lbClose" class="lb-close" aria-label="Đóng trình xem">Đóng (Esc)</button>
+    </div>
+  </div>
+  <div class="lightbox-stage" id="lbStage">
+    <img id="lbImg" src="exam/page-1.png" alt="Ảnh đề thi phóng to">
+  </div>
+</div>
+
+<button type="button" class="to-top" id="toTopBtn" aria-label="Quay về đầu trang">↑ Đầu trang</button>
+
+<script src="content.js"></script>
+<script src="diagrams.js"></script>
+<script src="sandboxes.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
