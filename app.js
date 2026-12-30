@@ -164,11 +164,67 @@
   if (lbZoom) lbZoom.addEventListener('click', () => { lbZoomed = !lbZoomed; renderLightbox(); });
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lbStage) lbStage.addEventListener('click', e => { if (e.target === lbStage) closeLightbox(); });
+  /* ---------------- Shortcut modal ---------------- */
+  const shortcutModal = document.getElementById('shortcutModal');
+  const openShortcutsBtn = document.getElementById('openShortcutsBtn');
+  const openShortcutsFooter = document.getElementById('openShortcutsFooter');
+  const closeShortcutsBtn = document.getElementById('closeShortcutsBtn');
+  function setShortcutModal(open) {
+    if (!shortcutModal) return;
+    shortcutModal.hidden = !open;
+    if (open) {
+      document.body.style.overflow = 'hidden';
+      if (closeShortcutsBtn) closeShortcutsBtn.focus();
+    } else if (!lb || lb.hidden) {
+      document.body.style.overflow = '';
+    }
+  }
+  if (openShortcutsBtn) openShortcutsBtn.addEventListener('click', () => setShortcutModal(true));
+  if (openShortcutsFooter) openShortcutsFooter.addEventListener('click', () => setShortcutModal(true));
+  if (closeShortcutsBtn) closeShortcutsBtn.addEventListener('click', () => setShortcutModal(false));
+  if (shortcutModal) shortcutModal.addEventListener('click', e => { if (e.target === shortcutModal) setShortcutModal(false); });
+
+  const printPageBtn = document.getElementById('printPageBtn');
+  if (printPageBtn) printPageBtn.addEventListener('click', () => window.print());
+
+  const jumpLessonByDelta = delta => {
+    const visible = [...document.querySelectorAll('article.lesson')].filter(a => !a.hidden);
+    if (!visible.length) return;
+    const mid = window.scrollY + window.innerHeight * 0.28;
+    let curIdx = -1;
+    visible.forEach((a, i) => {
+      const top = a.getBoundingClientRect().top + window.scrollY;
+      if (top <= mid) curIdx = i;
+    });
+    const nextIdx = delta > 0
+      ? Math.min(visible.length - 1, curIdx + 1)
+      : Math.max(0, curIdx <= 0 ? 0 : curIdx - 1);
+    visible[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   window.addEventListener('keydown', e => {
-    if (lb.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft' && lbIdx > 0) { lbIdx--; lbStage.scrollTop = 0; renderLightbox(); }
-    if (e.key === 'ArrowRight' && lbIdx + 1 < examPages.length) { lbIdx++; lbStage.scrollTop = 0; renderLightbox(); }
+    if (lb && !lb.hidden) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && lbIdx > 0) { lbIdx--; lbStage.scrollTop = 0; renderLightbox(); }
+      if (e.key === 'ArrowRight' && lbIdx + 1 < examPages.length) { lbIdx++; lbStage.scrollTop = 0; renderLightbox(); }
+      return;
+    }
+    if (e.key === 'Escape' && shortcutModal && !shortcutModal.hidden) {
+      setShortcutModal(false);
+      return;
+    }
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === '?') {
+      e.preventDefault();
+      setShortcutModal(shortcutModal ? shortcutModal.hidden : false);
+    } else if (!shortcutModal || shortcutModal.hidden) {
+      if (e.key === 't' || e.key === 'T') toggleTheme();
+      else if (e.key === 'j' || e.key === 'J') jumpLessonByDelta(1);
+      else if (e.key === 'k' || e.key === 'K') jumpLessonByDelta(-1);
+    }
   });
 
   /* ---------------- Lesson builders ---------------- */
@@ -459,11 +515,16 @@
 
     const jumpBar = el('nav', 'lesson-jump');
     jumpBar.setAttribute('aria-label', `Chuyển nhanh mục trong bài ${d.name}`);
+    const jumpLabels = {
+      spec: 'Đề bài', idea: 'Ý tưởng', steps: 'Các bước', sandbox: 'Sandbox',
+      proof: 'Chứng minh', sub: 'Subtask', code: 'Code', test: 'Kiểm thử', quiz: 'Tự kiểm tra'
+    };
     const mkSec = (key, num, text) => {
       const h = sectionTitle(num, text);
       h.id = `${d.id}-${key}`;
-      const a = el('a', '', text.split(' ')[0] === 'Câu' ? 'Tự kiểm tra' : key === 'spec' ? 'Đề bài' : key === 'idea' ? 'Ý tưởng' : key === 'sandbox' ? 'Sandbox' : key === 'proof' ? 'Chứng minh' : key === 'sub' ? 'Subtask' : key === 'code' ? 'Code' : key === 'test' ? 'Kiểm thử' : 'Các bước');
+      const a = el('a', '', jumpLabels[key] || text);
       a.href = `#${h.id}`;
+      a.dataset.subTarget = h.id;
       jumpBar.append(a);
       return h;
     };
@@ -480,6 +541,16 @@
       window.DIAGRAMS && typeof window.DIAGRAMS[d.id] === 'function' ? window.DIAGRAMS[d.id]() : null
     );
     for (const p of d.explain || []) body.append(paragraph(p, 'prose'));
+    if (d.counterExample) {
+      body.append(
+        append(
+          el('div', 'counter-box'),
+          el('div', 'counter-kicker', 'Phản ví dụ nhanh'),
+          el('strong', '', d.counterExample.title),
+          paragraph(d.counterExample.body)
+        )
+      );
+    }
 
     body.append(mkSec('steps', '03', 'Thuật toán từng bước'));
     const steps = el('ol', 'steps');
@@ -522,6 +593,36 @@
   }
 
   for (const lesson of (window.LESSONS || [])) root.append(renderLesson(lesson));
+  if (typeof window.mountExtras === 'function') window.mountExtras();
+
+  /* ---------------- Study toolbar filter ---------------- */
+  const filterBtns = [...document.querySelectorAll('button[data-filter]')];
+  const lessonArticles = [...document.querySelectorAll('article.lesson')];
+  function applyLessonFilter(target, shouldScroll = false) {
+    filterBtns.forEach(b => {
+      const active = b.dataset.filter === target;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    lessonArticles.forEach(art => {
+      art.hidden = target !== 'all' && art.id !== target;
+    });
+    if (shouldScroll && target !== 'all') {
+      const elTarget = document.getElementById(target);
+      if (elTarget) elTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  filterBtns.forEach(b => {
+    b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
+    b.addEventListener('click', () => applyLessonFilter(b.dataset.filter, true));
+  });
+  document.querySelectorAll('a[href="#task"], a[href="#string"], a[href="#lkcandy"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const id = link.getAttribute('href').slice(1);
+      const art = document.getElementById(id);
+      if (art && art.hidden) applyLessonFilter('all', false);
+    });
+  });
 
   /* ---------------- Expand/collapse all proofs ---------------- */
   const toggleProofsBtn = document.getElementById('toggleAllProofs');
@@ -563,6 +664,22 @@
         });
       }
     }, { rootMargin: '-18% 0px -62% 0px' });
-    for (const section of document.querySelectorAll('.lesson,#overview,#paper,#method')) ob.observe(section);
+    for (const section of document.querySelectorAll('.lesson,#overview,#paper,#tools,#method')) ob.observe(section);
+
+    const subLinks = new Map();
+    document.querySelectorAll('.lesson-jump a[data-sub-target]').forEach(a => {
+      subLinks.set(a.dataset.subTarget, a);
+    });
+    const subOb = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const lesson = entry.target.closest('article.lesson');
+        if (!lesson) continue;
+        lesson.querySelectorAll('.lesson-jump a').forEach(a => a.classList.remove('active'));
+        const activeLink = subLinks.get(entry.target.id);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    }, { rootMargin: '-14% 0px -72% 0px' });
+    document.querySelectorAll('.lesson-body h3.mini-title[id]').forEach(h => subOb.observe(h));
   }
 })();

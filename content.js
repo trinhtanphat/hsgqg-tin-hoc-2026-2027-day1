@@ -247,4 +247,16 @@ window.LESSONS.push({
      code: `vector<int> ts = {0, S};\nfor (int i = 0; i < n; ++i) {\n    if (x[i] <= S) ts.push_back(x[i]);\n    if (a[i] <= S) ts.push_back(a[i]);\n    if (S - y[i] >= 0) ts.push_back(S - y[i]);\n    if (S - b[i] >= 0) ts.push_back(S - b[i]);\n}\nll ans = LLONG_MAX;\nfor (int t : ts) {\n    vector<int> c;\n    for (int i = 0; i < n; ++i) {\n        if (a[i] >= t) c.push_back(max(0, t - x[i]));\n        if (b[i] >= S - t) c.push_back(max(0, S - t - y[i]));\n    }\n    if ((int)c.size() >= n + K) {\n        nth_element(c.begin(), c.begin() + (n + K), c.end());\n        ans = min(ans, accumulate(c.begin(), c.begin() + (n + K), 0LL));\n    }\n}`
    }
  ];
+ task.counterExample = {
+   title: "Vì sao không thể tham lam cắt tại mỗi trọng số dương?",
+   body: "Xét N = 4, L = 1, R = 4, w = [5, −10, 4, 2] có tổng đuôi S = [1, −4, 6, 2, 0]. Nếu cắt ngay sau số dương đầu tiên (b = 1) được [5] | [−10, 4, 2], tổng chỉ là 1 + (−4) = −3; cắt ở b = 1 và 2 được 1 − 4 + 6 = 3. Chỉ cắt ở b = 2 được [5, −10] | [4, 2] với tổng 7, và cắt ở cả b = 2, 3 được [5, −10] | [4] | [2] đạt tối ưu 1 + 6 + 2 = 9. Nhìn tổng đuôi thấy ngay phải bỏ qua b = 1 vì S[1] = −4 < 0."
+ };
+ string.counterExample = {
+   title: "Vì sao không dùng Rolling Hash để xếp hạng trực tiếp?",
+   body: "Khi cần xếp hạng tới 400.001 phiên bản chuỗi độ dài 400.000, nếu chỉ lưu một giá trị hash 64-bit để so sánh bằng nhau/LCP, theo nghịch lý ngày sinh vẫn tồn tại rủi ro đụng độ với bộ test đối kháng (một va chạm duy nhất sẽ phá vỡ thứ tự của hàng loạt truy vấn k sau đó). Xếp hạng cặp (hạng trái, hạng phải) bằng counting sort từ lá lên gốc cho thứ tự tuyệt đối 100% chính xác, không xác suất sai."
+ };
+ candy.counterExample = {
+   title: "Vì sao tối ưu cho một cách ghép thuận lợi là sai hoàn toàn?",
+   body: "Trong Test 1 (N = 3, S = 10, K = 2), ban đầu có hộp vuông (6, 4, 2) và hộp tròn (5, 4, 3). Nếu ghép thuận lợi (6+4=10, 4+5=9, 2+3=5) rồi chỉ thêm 1 kẹo để được 2 cặp tốt, ta bỏ sót trường hợp các bạn nhỏ tự chọn chéo xấu nhất: vuông 6 ghép tròn 3 (= 9 < 10), vuông 4 ghép tròn 4 (= 8 < 10), vuông 2 ghép tròn 5 (= 7 < 10) → 0 bạn may mắn! Định lý König bắt buộc xét mọi cách ghép nên cần đúng 5 kẹo."
+ };
 })();

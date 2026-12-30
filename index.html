@@ -251,10 +251,32 @@
       <p class="sidebar-note">Lộ trình gợi ý: Đề &amp; subtask → Ý tưởng → Sandbox → Chứng minh → Code → Tự kiểm tra.</p>
     </aside>
 
-    <div class="lessons" id="lessons" aria-label="Ba lời giải chi tiết">
-      <noscript><p>Bật JavaScript để sử dụng mô phỏng tương tác và câu hỏi tự kiểm tra. Toàn bộ mã nguồn C++17 vẫn tải trực tiếp trong thư mục solutions.</p></noscript>
+    <div class="lessons-col">
+      <div class="study-toolbar" role="region" aria-label="Bộ lọc bài học và thao tác">
+        <div class="tier-bar filter-bar" role="tablist" aria-label="Lọc bài hiển thị">
+          <button type="button" class="tier-btn active" data-filter="all">Tất cả (3)</button>
+          <button type="button" class="tier-btn" data-filter="task">TASK</button>
+          <button type="button" class="tier-btn" data-filter="string">STRING</button>
+          <button type="button" class="tier-btn" data-filter="lkcandy">LKCANDY</button>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="outline-btn" id="openShortcutsBtn">Phím tắt (?)</button>
+          <button type="button" class="outline-btn" id="printPageBtn">In / Lưu PDF</button>
+        </div>
+      </div>
+      <div class="lessons" id="lessons" aria-label="Ba lời giải chi tiết">
+        <noscript><p>Bật JavaScript để sử dụng mô phỏng tương tác và câu hỏi tự kiểm tra. Toàn bộ mã nguồn C++17 vẫn tải trực tiếp trong thư mục solutions.</p></noscript>
+      </div>
     </div>
   </div>
+
+  <section class="extras" id="tools" aria-labelledby="tools-heading">
+    <div class="section-head">
+      <p class="eyebrow">Công cụ thực hành</p>
+      <h2 id="tools-heading">Ước lượng hiệu năng, tra cứu lỗi và stress test</h2>
+    </div>
+    <div class="extras-stack" id="extrasSlot"></div>
+  </section>
 
   <section class="method" id="method">
     <p class="eyebrow">Phương pháp ôn tập</p>
@@ -308,7 +330,9 @@
     <a href="#task">TASK</a>
     <a href="#string">STRING</a>
     <a href="#lkcandy">LKCANDY</a>
+    <a href="#tools">Công cụ</a>
     <a href="#overview">Về đầu trang</a>
+    <button type="button" class="footer-link-btn" id="openShortcutsFooter">Phím tắt (?)</button>
   </div>
 </footer>
 
@@ -328,11 +352,28 @@
   </div>
 </div>
 
+<div class="shortcut-modal" id="shortcutModal" hidden role="dialog" aria-modal="true" aria-label="Bảng phím tắt">
+  <div class="shortcut-card">
+    <div class="shortcut-head">
+      <h3>Phím tắt điều hướng</h3>
+      <button type="button" id="closeShortcutsBtn" class="outline-btn" aria-label="Đóng bảng phím tắt">Đóng (Esc)</button>
+    </div>
+    <dl class="shortcut-list">
+      <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>Nhảy tới bài kế tiếp hoặc bài trước đó</dd></div>
+      <div><dt><kbd>t</kbd></dt><dd>Chuyển nhanh giao diện Sáng / Tối</dd></div>
+      <div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Chuyển trang khi đang mở ảnh đề gốc</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Mở hoặc đóng bảng phím tắt này</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Đóng trình xem ảnh hoặc bảng phím tắt</dd></div>
+    </dl>
+  </div>
+</div>
+
 <button type="button" class="to-top" id="toTopBtn" aria-label="Quay về đầu trang">↑ Đầu trang</button>
 
 <script src="content.js"></script>
 <script src="diagrams.js"></script>
 <script src="sandboxes.js"></script>
+<script src="extras.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
