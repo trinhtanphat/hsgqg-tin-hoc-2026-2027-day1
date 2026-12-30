@@ -54,7 +54,7 @@
     body.append(title('5','Vì sao thuật toán đúng?'));for(const x of d.proof||[])body.append(proof(x));
     body.append(title('6','Độ phức tạp và các mức giải'));
     const grid=el('div','complexity');for(const m of d.metrics||[]){grid.append(append(el('div','metric'),el('small','',m.label),el('b','',m.value),paragraph(m.note||'')))}body.append(grid);for(const s of d.subtasks||[])body.append(proof(s));
-    body.append(title('7','Những lỗi dễ mắc'));const ul=el('ul','pitfalls');for(const t of d.pitfalls||[])ul.append(el('li','',t));body.append(ul,title('8','Mã nguồn C++17'),makeCode(d.file),title('9','Kiểm thử và giới hạn xác minh'),append(el('div','evidence'),el('b','',d.evidenceTitle||'Kiểm thử độc lập'),paragraph(d.evidence)));
+    body.append(title('7','Những lỗi dễ mắc'));const ul=el('ul','pitfalls');for(const t of d.pitfalls||[])ul.append(el('li','',t));body.append(ul,title('8','Mã nguồn C++17'),makeCode(d.file));if(d.reference){const box=el('details');const detail=el('div','detail-body');const link=el('a','paper-download','Tải bản C++ tham khảo ↓');link.href='solutions/reference/'+d.reference.file;link.download=d.reference.file;detail.append(paragraph(d.reference.text),link);box.append(el('summary','','Bản tham khảo ban đầu (giữ nguyên)'),detail);body.append(box)}body.append(title('9','Kiểm thử và giới hạn xác minh'),append(el('div','evidence'),el('b','',d.evidenceTitle||'Kiểm thử độc lập'),paragraph(d.evidence)));
     article.append(header,body);return article
   }
   for(const lesson of (window.LESSONS||[]))root.append(render(lesson));

@@ -102,3 +102,23 @@ window.LESSONS.push({
  string.evidence += " Kiểm chứng thứ hai trên chính mã SHA b331a2ce…: 1.330 bộ vét cạn với 299.625 truy vấn hạng, gồm chuỗi trùng, cập nhật nhánh/nested, tiền tố dài và kích thước lẻ/lũy thừa. Ba bài stress N=Q=400.000 (0,279 giây trùng/interleaved; 1,440 giây đoạn rộng; 0,104 giây chỉ truy vấn) đều PASS. Tổng 1.333 bộ, 900.625 truy vấn. Thời gian chỉ mang tính tham khảo.";
  candy.evidence += " Thêm 3.000 ca cực trị int, hòa thứ tự và số 64-bit đối chiếu sắp xếp độc lập PASS, nâng bộ đầu tiên lên 9.000 trường hợp. Mã nguồn kiểm chứng giữ nguyên.";
 })();
+
+(() => {
+ const d=window.LESSONS.find(x=>x.id==="string");
+ d.tags=["Persistent segment tree","Exact packed rank","Dense table / radix","Fenwick","Không hash"];
+ d.reference={file:"STRING_counting.cpp",text:"Bản ban đầu dùng hai lượt counting sort ổn định trên cặp hạng. Tải bản này để học ý tưởng giản dị hơn; bản mặc định ở phía trên là bản tối ưu đã kiểm chứng độc lập."};
+ d.explain[2]="Gốc là ID cấu trúc, không phải thứ tự từ điển. Hạng nội dung chính xác được xác định bởi cặp hạng con. Bản tham khảo dùng hai lượt counting sort; bản tối ưu đóng gói cặp thành khóa nguyên, dùng bảng đặc khi K² nhỏ hoặc radix sort ổn định. Không có va chạm hash.";
+ d.steps[1].text="Ở tầng lá a…z có hạng 0…25. Nếu tầng trước có K hạng, đóng gói khóa x*K+y cho hạng trái x và phải y. Khóa duy nhất, tăng đúng thứ tự cặp. Bản tối ưu dùng bảng trực tiếp khi K²≤2m (m là số nút của tầng); ngược lại xếp radix ổn định từng nhóm 11 bit, tối đa 4 lượt đối với khóa 42 bit. Cặp trùng nhận cùng hạng.";
+ d.proof[1].paragraphs.push("Tối ưu không đổi quan hệ thứ tự: với 0≤x,y<K, khóa x*K+y là phép mã hóa một-một và bảo toàn thứ tự từ điển. ID nút dùng 21 bit, cận kiểm tra ≤1.062.170; khóa <2^42, đóng gói cùng ID trong uint64_t dưới 2^63. Bảng đặc hoặc radix chỉ là cách xếp khóa chính xác, nên vẫn đúng chứng minh quy nạp.");
+ d.subtasks.push({title:"So sánh bản tối ưu và bản counting sort tham khảo",paragraphs:["Cùng biểu diễn bền vững và cùng bất biến Fenwick. Bảng đặc tránh sắp xếp khi miền khóa nhỏ; radix chia khóa nhị phân thành nhóm 11 bit khi miền thưa. Chỉ đổi biểu diễn và quá trình xếp hạng, không đổi đáp án.","Ba lượt ghép cặp thử cloud: đoạn rộng median 1,3732→1,0637 s (−22,5%); nhánh ngẫu nhiên 1,5577→1,4781 s (−5,1%); sửa điểm + truy vấn 0,9841→0,9649 s (−2%); trùng nội dung 0,0898→0,0907 s (nhiễu). RSS giảm 12,7–23,3% tại các trường hợp lớn. Độc lập đoạn rộng 1,451→1,257 s, vài ca dễ có overhead. Không cam kết ≤1 giây trên máy chấm."]});
+ d.evidence += " Bản tối ưu SHA 0ed0f5a9… giữ đáp án, PASS 1.500 + 330 ca ngẫu nhiên/biên và kiểm chứng độc lập 1.333 bộ/900.625 truy vấn so với cả lời giải vét cạn và bản cũ. Các số đo median được nêu ở mục so sánh; không phải kết quả chấm chính thức.";
+})();
+
+(() => {
+ const d=window.LESSONS.find(x=>x.id==="lkcandy");
+ d.reference={file:"LKCANDY_heap.cpp",text:"Bản tham khảo ban đầu dùng heap và sắp sự kiện chuẩn. Bản mặc định mới vẫn giữ toàn bộ chứng minh hai ngưỡng/quét sự kiện, nhưng giảm chi phí biểu diễn và sắp xếp. Tải bản cũ để đối chiếu."};
+ d.steps[0].text+=" Bản tối ưu đóng gói loại sự kiện và ID trong tag nguyên (ID 20 bit đủ N≤200.000), xếp t≤2×10⁹ bằng radix hai nhóm 16 bit. Giá trị và thứ tự xử lý tại mốc không thay đổi.";
+ d.steps[2].text+=" Bản tối ưu đưa ngay N hộp vuông chi phí 0 tại t=0 vào heap đã chọn bằng heapify, sau đó cân bằng như cũ; đọc số nguyên bằng fread thay cin.";
+ d.subtasks.push({title:"Bản tối ưu cho dữ liệu lớn",paragraphs:["Tối ưu giữ nguyên cấu trúc chọn M hộp rẻ nhất, độ dốc và thứ tự sự kiện; compact tag giảm dữ liệu đưa qua bộ nhớ, radix 16+16 giảm chi phí sắp sự kiện, heapify khởi tạo tuyến tính và fread giảm overhead đọc.","Ba lượt ghép cặp trên cùng inputs T=5, N=200.000: median mixed 0,8009→0,3421 giây (−57,3%), dense 1,298→0,8321 giây (−35,9%). Đáp án khớp hoàn toàn. Đây là đo cloud, không là lời hứa ≤1 giây trên máy chính thức."]});
+ d.evidence += " Bản tối ưu SHA c72a5935… PASS 9.000 ca differential, 12 ca trung bình, 5 ca lớn công thức đóng và kiểm chứng độc lập 12.916 ca so với oracle + bản cũ; thêm kiểm thử CRLF, không newline cuối, I/O file mẫu 5/0/−1. Không tuyên bố AC chính thức.";
+})();

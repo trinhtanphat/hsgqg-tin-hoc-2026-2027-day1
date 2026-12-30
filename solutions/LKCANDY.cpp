@@ -7,9 +7,33 @@ using ll = long long;
 using Item = pair<int,int>;
 enum { DUMMY, ZERO_SQUARE, ZERO_ROUND, ADD_ROUND, REMOVE_SQUARE };
 struct Event {
-    int t, type, id;
-    bool operator<(const Event& b) const { return t < b.t; }
+    int t;
+    uint32_t tag;
+    Event()=default;
+    Event(int t,int type,int id):t(t),tag((uint32_t(type)<<20)|uint32_t(id)){}
+    int type() const {return tag>>20;}
+    int id() const {return tag&((1u<<20)-1);}
 };
+
+// Mọi t nằm trong [0,2e9]. Radix sort ổn định 2 lượt, 16 bit/lượt.
+void sortEvents(vector<Event>& ev) {
+    static constexpr int B=1<<16;
+    if(ev.size()<2048){
+        sort(ev.begin(),ev.end(),[](const Event& a,const Event& b){return a.t<b.t;});
+        return;
+    }
+    vector<Event> tmp(ev.size());
+    vector<unsigned> cnt(B);
+    for(int shift=0;shift<=16;shift+=16){
+        fill(cnt.begin(),cnt.end(),0);
+        auto digit=[&](const Event& e){return (uint32_t(e.t)>>shift)&(B-1);};
+        for(const Event& e:ev) ++cnt[digit(e)];
+        unsigned sum=0;
+        for(auto& c:cnt){unsigned n=c; c=sum; sum+=n;}
+        for(const Event& e:ev) tmp[cnt[digit(e)]++]=e;
+        ev.swap(tmp);
+    }
+}
 
 ll solve(int n,int S,int K,const vector<int>& x,const vector<int>& a,
          const vector<int>& y,const vector<int>& b) {
@@ -23,22 +47,22 @@ ll solve(int n,int S,int K,const vector<int>& x,const vector<int>& a,
         ev.push_back({max(0,S-b[i]),ADD_ROUND,i});
         if(a[i]<=S) ev.push_back({a[i],REMOVE_SQUARE,i});
     }
-    sort(ev.begin(),ev.end());
+    sortEvents(ev);
     // Hai phép kiểm tra tuyến tính: không cần thêm kẹo; hoặc vô nghiệm.
     int eligible=n, already=n;
     bool possible=false;
     for(size_t l=0,r;l<ev.size();l=r){
         r=l;
         while(r<ev.size() && ev[r].t==ev[l].t) {
-            if(ev[r].type==ADD_ROUND) ++eligible;
-            if(ev[r].type==ZERO_ROUND) ++already;
+            if(ev[r].type()==ADD_ROUND) ++eligible;
+            if(ev[r].type()==ZERO_ROUND) ++already;
             ++r;
         }
         if(already>=M) return 0;
         if(eligible>=M) possible=true;
         for(size_t j=l;j<r;j++){
-            if(ev[j].type==REMOVE_SQUARE) --eligible;
-            if(ev[j].type==ZERO_SQUARE) --already;
+            if(ev[j].type()==REMOVE_SQUARE) --eligible;
+            if(ev[j].type()==ZERO_SQUARE) --already;
         }
     }
     if(!possible) return -1;
@@ -48,12 +72,14 @@ ll solve(int n,int S,int K,const vector<int>& x,const vector<int>& a,
     // state=0: không đủ sức chứa; 1: có thể chọn, chưa chọn; 2: đã chọn.
     priority_queue<Item> spare[2];
     priority_queue<Item,vector<Item>,greater<Item>> kept[2];
-    vector<unsigned char> state[2]={vector<unsigned char>(n,1),
+    vector<unsigned char> state[2]={vector<unsigned char>(n,2),
                                     vector<unsigned char>(n,0)};
     vector<Item> squares; squares.reserve(n);
     for(int i=0;i<n;i++) squares.push_back({x[i],i});
-    spare[0]=priority_queue<Item>(less<Item>{},move(squares));
-    int t=0, num=0, slope=0;
+    // t=0: mọi hộp vuông có chi phí 0, được ưu tiên khi hòa.
+    // M=N+K>N nên chắc chắn chọn đủ cả N hộp vuông ngay từ đầu.
+    kept[0]=priority_queue<Item,vector<Item>,greater<Item>>(greater<Item>{},move(squares));
+    int t=0, num=n, slope=0;
     ll cost=0, ans=LLONG_MAX;
     auto need=[&](int s,int v) -> int {
         return max(0,(s==0?t:S-t)-v);
@@ -118,19 +144,19 @@ ll solve(int n,int S,int K,const vector<int>& x,const vector<int>& a,
         while(r<ev.size() && ev[r].t==t){
             auto e=ev[r++];
             // Các hộp đang chọn đổi độ dốc tại điểm gãy.
-            if(e.type==ZERO_SQUARE && t>0 && state[0][e.id]==2) ++slope;
-            if(e.type==ZERO_ROUND  && t>0 && state[1][e.id]==2) ++slope;
+            if(e.type()==ZERO_SQUARE && t>0 && state[0][e.id()]==2) ++slope;
+            if(e.type()==ZERO_ROUND  && t>0 && state[1][e.id()]==2) ++slope;
             // Hộp tròn với b=S-t đủ sức chứa ngay tại t.
-            if(e.type==ADD_ROUND){
-                state[1][e.id]=1; spare[1].push({y[e.id],e.id});
+            if(e.type()==ADD_ROUND){
+                state[1][e.id()]=1; spare[1].push({y[e.id()],e.id()});
             }
         }
         balance();
         if(num==M) ans=min(ans,cost);
         // Hộp vuông với a=t vẫn hợp lệ tại t, bỏ SAU khi tính đáp án.
         bool removed=false;
-        for(size_t j=l;j<r;j++) if(ev[j].type==REMOVE_SQUARE){
-            int i=ev[j].id;
+        for(size_t j=l;j<r;j++) if(ev[j].type()==REMOVE_SQUARE){
+            int i=ev[j].id();
             if(state[0][i]==2) drop(0,{x[i],i},false);
             else state[0][i]=0;
             removed=true;
@@ -140,18 +166,36 @@ ll solve(int n,int S,int K,const vector<int>& x,const vector<int>& a,
     return ans==LLONG_MAX?-1:ans;
 }
 
+// Input khối, vẫn dùng file .INP/.OUT khi tệp tồn tại.
+struct FastInput {
+    static constexpr size_t SZ=1<<16;
+    char buf[SZ];
+    size_t pos=0,len=0;
+    int get(){
+        if(pos==len){len=fread(buf,1,SZ,stdin);pos=0;if(!len)return EOF;}
+        return (unsigned char)buf[pos++];
+    }
+    bool read(int& v){
+        int c;
+        do{c=get(); if(c==EOF)return false;}while(c<=32);
+        v=0;
+        do{v=v*10+(c-'0');c=get();}while(c>='0'&&c<='9');
+        return true;
+    }
+};
+
 int main(){
     if(FILE *f=fopen("LKCANDY.INP","r")){
         fclose(f); freopen("LKCANDY.INP","r",stdin);
         freopen("LKCANDY.OUT","w",stdout);
     }
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    int T; if(!(cin>>T)) return 0;
+    FastInput in;
+    int T; if(!in.read(T)) return 0;
     while(T--){
-        int n,S,K; cin>>n>>S>>K;
+        int n,S,K; if(!in.read(n)||!in.read(S)||!in.read(K)) return 0;
         vector<int>x(n),a(n),y(n),b(n);
-        for(int i=0;i<n;i++) cin>>x[i]>>a[i]>>y[i]>>b[i];
-        cout<<solve(n,S,K,x,a,y,b)<<'\n';
+        for(int i=0;i<n;i++) if(!in.read(x[i])||!in.read(a[i])||!in.read(y[i])||!in.read(b[i])) return 0;
+        printf("%lld\n",solve(n,S,K,x,a,y,b));
     }
 }
 
