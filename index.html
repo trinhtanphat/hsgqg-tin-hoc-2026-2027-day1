@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lời giải tham khảo độc lập HSGQG Tin học 2026–2027 ngày 1, giải thích thuật toán, chứng minh, ví dụ và mã C++17.">
+<meta name="color-scheme" content="light">
+<title>HSGQG Tin học 2026–2027 · Ngày 1 | Góc thuật toán</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="topbar">
+  <a class="brand" href="#overview"><span class="brandmark" aria-hidden="true">{ }</span><span>Góc thuật toán<br><small>HSGQG Tin học 2026–2027</small></span></a>
+  <nav class="topnav" aria-label="Bài giải">
+    <a href="#paper">ĐỀ THI</a><a href="#task" data-nav="task">TASK</a><a href="#string" data-nav="string">STRING</a><a href="#lkcandy" data-nav="lkcandy">LKCANDY</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="overview">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> NGÀY THI 1 · 30.12.2026 · 180 PHÚT</p>
+        <h1>Hiểu bản chất.<br><span>Giải từng bước.</span></h1>
+        <p class="lead">Ba bài toán tin học, từ quan sát đầu tiên đến chứng minh tính đúng đắn và mã C++17. Mỗi lời giải có ví dụ minh họa, phân tích độ phức tạp, lỗi dễ gặp và cách tự kiểm tra.</p>
+        <div class="hero-actions"><a class="primary" href="#task">Bắt đầu với TASK <span aria-hidden="true">↓</span></a><a class="plain" href="#paper">Xem đề gốc 4 trang</a></div>
+      </div>
+      <div class="hero-board" aria-label="Ba bài giải">
+        <div class="board-top"><span>DAY 01</span><span>03 PROBLEMS</span></div>
+        <a class="board-row amber" href="#task"><span class="number">01</span><span><b>TASK</b><small>Quy hoạch động · Deque</small></span><span class="arr" aria-hidden="true">↗</span></a>
+        <a class="board-row violet" href="#string"><span class="number">02</span><span><b>STRING</b><small>Phân tích chuỗi</small></span><span class="arr" aria-hidden="true">↗</span></a>
+        <a class="board-row teal" href="#lkcandy"><span class="number">03</span><span><b>LKCANDY</b><small>Tối ưu thuật toán</small></span><span class="arr" aria-hidden="true">↗</span></a>
+        <div class="board-foot">Lời giải độc lập · Không phải đáp án chính thức</div>
+      </div>
+    </div>
+  </section>
+  <section class="paper" id="paper">
+    <div class="paper-heading"><div><p class="eyebrow">NGUỒN ĐỀ THI</p><h2>Đề thi gốc · 4 trang</h2><p>Ảnh đề nguyên bản do người dùng cung cấp. Bấm ảnh để mở đầy đủ, hoặc tải về. Mỗi bài 1 giây, bộ nhớ 1536 MB.</p></div><a class="paper-download" href="exam/DE_BAI.md" download>⇩ Tải văn bản diễn giải đầy đủ</a></div>
+    <div class="paper-grid">
+      <figure><a href="exam/page-1.png" target="_blank" rel="noopener"><img src="exam/page-1.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi trang 1"></a><figcaption>Trang 1 <a href="exam/page-1.png" download>Tải ảnh ↓</a></figcaption></figure>
+      <figure><a href="exam/page-2.png" target="_blank" rel="noopener"><img src="exam/page-2.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi trang 2"></a><figcaption>Trang 2 <a href="exam/page-2.png" download>Tải ảnh ↓</a></figcaption></figure>
+      <figure><a href="exam/page-3.png" target="_blank" rel="noopener"><img src="exam/page-3.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi trang 3"></a><figcaption>Trang 3 <a href="exam/page-3.png" download>Tải ảnh ↓</a></figcaption></figure>
+      <figure><a href="exam/page-4.png" target="_blank" rel="noopener"><img src="exam/page-4.png" width="1536" height="2048" loading="lazy" alt="Ảnh nguyên bản đề thi trang 4"></a><figcaption>Trang 4 <a href="exam/page-4.png" download>Tải ảnh ↓</a></figcaption></figure>
+    </div>
+    <p class="paper-caption">Tài liệu giải thích bên dưới do tác giả tự biên soạn độc lập; ảnh đề là nguồn gốc, không phải ảnh lời giải chính thức.</p>
+  </section>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Mục lục">
+      <p class="side-kicker">BÀI GIẢI CHI TIẾT</p>
+      <a href="#paper"><span class="side-dot neutral"></span>Đề thi gốc</a>
+      <a href="#task" data-nav="task"><span class="side-dot amber"></span>01 · TASK</a>
+      <a href="#string" data-nav="string"><span class="side-dot violet"></span>02 · STRING</a>
+      <a href="#lkcandy" data-nav="lkcandy"><span class="side-dot teal"></span>03 · LKCANDY</a>
+      <a href="#method"><span class="side-dot neutral"></span>Cách kiểm tra</a>
+      <div class="sidebar-note">Học theo hướng<br><strong>Ý tưởng → Ví dụ → Chứng minh → Code</strong></div>
+    </aside>
+    <div class="lessons" id="lessons" aria-label="Ba lời giải"><noscript><p>Bật JavaScript để xem bảng minh họa tương tác. Mã nguồn từng bài có trong thư mục solutions.</p></noscript></div>
+  </div>
+  <section class="method" id="method">
+    <p class="eyebrow">TỰ KIỂM CHỨNG</p>
+    <h2>Cách đọc lời giải này</h2>
+    <div class="method-grid"><div><b>1. Tự làm trước</b><p>Đọc tóm tắt, thử xây dựng lời giải chậm trước khi xem tối ưu.</p></div><div><b>2. Theo dõi ví dụ</b><p>Dùng nút từng bước để đối chiếu trạng thái và hiểu vì sao thuật toán chọn như vậy.</p></div><div><b>3. So sánh kiểm thử</b><p>Chạy mã C++17, kiểm tra mẫu nhỏ, biên và đối chiếu với vét cạn khi phù hợp.</p></div></div>
+    <p class="disclaimer">Đây là tài liệu giải thích độc lập sau buổi thi, không phải lời giải hoặc kết quả chấm chính thức. Các kết quả kiểm thử chỉ phản ánh những trường hợp đã kiểm tra; không tự nhận AC trên hệ thống chấm.</p>
+  </section>
+</main>
+<footer><span>Góc thuật toán · HSGQG Tin học 2026–2027</span><a href="#overview">Về đầu trang ↑</a></footer>
+<script src="content.js"></script><script src="app.js"></script>
+</body>
+</html>
